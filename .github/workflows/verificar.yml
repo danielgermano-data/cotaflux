@@ -18,8 +18,7 @@ jobs:
     container: mcr.microsoft.com/playwright/python:v1.65.3-noble
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements.txt playwright==1.65.3
-      - run: python tests/verificar_interface.py
+      - run: |
+          /usr/bin/python3 -m virtualenv /tmp/cotaflux-test
+          /tmp/cotaflux-test/bin/python -m pip install -r requirements.txt playwright==1.65.3
+      - run: /tmp/cotaflux-test/bin/python tests/verificar_interface.py
